@@ -14,11 +14,13 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Book.ID" />
+            
             <div class="form-group">
                 <label asp-for="Book.Title" class="control-label"></label>
                 <input asp-for="Book.Title" class="form-control" />
                 <span asp-validation-for="Book.Title" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label class="control-label">Author</label>
                 <select asp-for="Book.AuthorsID" class="form-control" asp-items='@(ViewData["AuthorsID"] as SelectList)'>
@@ -26,11 +28,13 @@
                 </select>
                 <span asp-validation-for="Book.AuthorsID" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label asp-for="Book.Price" class="control-label"></label>
                 <input asp-for="Book.Price" class="form-control" />
                 <span asp-validation-for="Book.Price" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label class="control-label">Publisher Name</label>
                 <select asp-for="Book.PublisherID" class="form-control" asp-items='@(ViewData["PublisherID"] as SelectList)'>
@@ -38,6 +42,40 @@
                 </select>
                 <span asp-validation-for="Book.PublisherID" class="text-danger"></span>
             </div>
+
+            <div class="form-group">
+                <label class="control-label">Categories</label>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <tbody>
+                            @{
+                                int cnt = 0;
+                                foreach (var cat in Model.AssignedCategoryDataList)
+                                {
+                                    if (cnt % 3 == 0)
+                                    {
+                                        @:<tr>
+                                    }
+                                    @:<td>
+                                        <input type="checkbox" name="selectedCategories" value="@cat.CategoryID" @(cat.Assigned ? "checked" : "") />
+                                        <label>@cat.Name</label>
+                                    @:</td>
+                                    cnt++;
+                                    if (cnt % 3 == 0)
+                                    {
+                                        @:</tr>
+                                    }
+                                }
+                                if (cnt % 3 != 0)
+                                {
+                                    @:</tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>

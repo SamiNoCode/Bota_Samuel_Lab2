@@ -21,5 +21,6 @@ namespace Bota_Samuel_Lab2.Data
 
         public DbSet<Bota_Samuel_Lab2.Models.Publisher> Publisher { get; set; } = default!;
         public DbSet<Bota_Samuel_Lab2.Models.Author> Authors { get; set; } = default!;
+        public DbSet<Bota_Samuel_Lab2.Models.Category> Category { get; set; } = default!;
     }
 }

@@ -22,7 +22,7 @@ namespace Bota_Samuel_Lab2.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Bota_Samuel_Lab2.Models.Authors", b =>
+            modelBuilder.Entity("Bota_Samuel_Lab2.Models.Author", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -76,6 +76,46 @@ namespace Bota_Samuel_Lab2.Migrations
                     b.ToTable("Book");
                 });
 
+            modelBuilder.Entity("Bota_Samuel_Lab2.Models.BookCategory", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("BookID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("BookID");
+
+                    b.HasIndex("CategoryID");
+
+                    b.ToTable("BookCategory");
+                });
+
+            modelBuilder.Entity("Bota_Samuel_Lab2.Models.Category", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Category");
+                });
+
             modelBuilder.Entity("Bota_Samuel_Lab2.Models.Publisher", b =>
                 {
                     b.Property<int>("ID")
@@ -95,7 +135,7 @@ namespace Bota_Samuel_Lab2.Migrations
 
             modelBuilder.Entity("Bota_Samuel_Lab2.Models.Book", b =>
                 {
-                    b.HasOne("Bota_Samuel_Lab2.Models.Authors", "Authors")
+                    b.HasOne("Bota_Samuel_Lab2.Models.Author", "Author")
                         .WithMany()
                         .HasForeignKey("AuthorsID");
 
@@ -103,9 +143,38 @@ namespace Bota_Samuel_Lab2.Migrations
                         .WithMany("Books")
                         .HasForeignKey("PublisherID");
 
-                    b.Navigation("Authors");
+                    b.Navigation("Author");
 
                     b.Navigation("Publisher");
+                });
+
+            modelBuilder.Entity("Bota_Samuel_Lab2.Models.BookCategory", b =>
+                {
+                    b.HasOne("Bota_Samuel_Lab2.Models.Book", "Book")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("BookID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bota_Samuel_Lab2.Models.Category", "Category")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Bota_Samuel_Lab2.Models.Book", b =>
+                {
+                    b.Navigation("BookCategories");
+                });
+
+            modelBuilder.Entity("Bota_Samuel_Lab2.Models.Category", b =>
+                {
+                    b.Navigation("BookCategories");
                 });
 
             modelBuilder.Entity("Bota_Samuel_Lab2.Models.Publisher", b =>
