@@ -13,9 +13,15 @@ namespace Bota_Samuel_Lab2.Models
         [Display(Name = "Last Name")]
         public string LastName { get; set; }
 
-        [NotMapped]
-        public string FullName => string.IsNullOrWhiteSpace(FirstName) && string.IsNullOrWhiteSpace(LastName)
-            ? string.Empty
-            : (FirstName + " " + LastName).Trim();
+        [Display(Name = "Full Name")]
+        public string FullName
+        {
+            get
+            {
+                return FirstName + " " + LastName;
+            }
+        }
+        public ICollection<Book>? Books { get; set; }
+
     }
 }
