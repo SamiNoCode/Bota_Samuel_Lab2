@@ -1,5 +1,6 @@
 ﻿using Bota_Samuel_Lab2.Data;
 using Bota_Samuel_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 
 namespace Bota_Samuel_Lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel : BookCategoriesPageModel
     {
         private readonly Bota_Samuel_Lab2.Data.Bota_Samuel_Lab2Context _context;
